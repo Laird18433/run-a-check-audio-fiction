@@ -6,7 +6,7 @@ You don't need to know much about AI to use it. The easiest route is the next se
 
 ## The quickest way to set it up
 
-1. Save the zip file you were sent. Don't unzip it unless step 2 doesn't work.
+1. [Download the ZIP](https://github.com/Laird18433/run-a-check-audio-fiction/archive/refs/heads/main.zip) from GitHub. Keep it zipped for step 2.
 2. Start a new chat with Claude, attach the zip, and paste this message:
 
 ```
