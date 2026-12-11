@@ -1,0 +1,71 @@
+---
+name: run-a-check
+description: Review one episode or chapter of {{SERIES_NAME}} whenever {{AUTHOR}} asks for a check or review of an episode or draft, in any wording ("run a check", "check episode 12", "review this draft"). Five reviewers return one ranked list of proposed excerpts. Never redrafts.
+---
+
+# Run a check
+
+<!--
+SETUP NOTE (delete this block once the placeholders are filled in).
+This skill was shared from someone else's project. Before using it, replace every
+{{PLACEHOLDER}} with your own value. The README that came with it lists each one.
+If you don't keep a document this skill names, either create it (the README says
+what goes in it) or delete the line that mentions it.
+-->
+
+This skill's files: this procedure, `references/examples.md` (your approved examples), `references/tts-rules.md` (your narration rules) and `scripts/check_tts.py` (an automatic first pass). They live at `{{SKILL_FOLDER}}`. Read the latest version of each before every run.
+
+{{AUTHOR}} asks for a check on an episode: a draft in progress, a draft awaiting review, or a finished episode named by number and title. The result is one ranked list of findings, each with the current text, a suggested minimal change and the reason. **Never redraft.** {{AUTHOR}} decides what changes; approved revisions go into the episode's existing draft.
+
+## 1. Pin the revision and the sources
+
+- `{{SOURCE_OF_TRUTH}}` is the only source of canon. Use its latest version and record which version that is (for a git repository, the commit).
+- Identify the exact text under review: the file and its version. If it can't be read or identified, stop and say so. Never fill a gap with something that sounds right.
+- Episode numbers and titles come from the episode map (`{{EPISODE_MAP}}`). An episode already in the map must match its number and title there exactly. A new episode follows the map's format. Never take a number or title from a file name.
+- Read: the episode; the episode before it and, if it exists, the one after (for the seams between them); the episode brief, if there is one; the season or arc outline that governs it; the series bible pages that bear on it (at minimum: principal characters, supporting characters, the magic or world rules, approved names, geography); the platform's content rules (`{{PLATFORM_RULES}}`); `references/examples.md`; `references/tts-rules.md`.
+- **Settled creative intent (required before any review).** Write down the episode's approved purpose and its protected creative decisions, each with its source. Settled intent comes only from: the settled-decisions section of `{{PROJECT_INSTRUCTIONS}}`; {{AUTHOR}}'s rulings recorded in `references/examples.md`; the purpose stated in the episode brief and the governing outline; and decisions {{AUTHOR}} recorded for this episode. Nothing else counts as settled, and nothing is settled by inference. Judge whether the episode fulfils that purpose, not whether it follows generic conventions; a deliberate departure from a convention is not a defect. Never re-flag a settled decision. Raise one only with new, concrete evidence of a continuity, comprehension, compliance or listener problem, labelled as evidence and kept apart from preference; only {{AUTHOR}} reopens it.
+- Check publication status in the episode map. In a published episode, every finding is **for awareness only**, and that is its only category, because every fix after release costs an edit.{{LOCKED_EPISODES_RULE}}
+- Count the words with code, never by estimate. The length standard is {{WORD_RANGE}}. Flag any draft over the ceiling, unless the episode's brief sets a different limit.
+
+## 2. Run the scripted checks
+
+`python3 scripts/check_tts.py <episode file>` (works on .docx, .md or .txt). Give the output to the TTS reviewer. The script is a net, not a verdict: every hit is confirmed in context before it becomes a finding.
+
+## 3. Five reviewers
+
+Five reviewers, five separate full reads. Never fold the lenses into one read: one lens's findings (usually the script's TTS hits) crowd out the others, and a skimmed lens looks the same as a clean one.
+
+- **Where Claude can start subagents, start five in parallel, one per lens.** Give each one: its lens description below, word for word; the exact episode file and version; the neighbouring episodes; the examples sections and bible pages its lens depends on; the script output (TTS and cinematic lenses); {{AUTHOR}}'s rulings that apply; the settled purpose and protected decisions from step 1; and the finding format. Each reads the whole episode for its lens only and returns its findings plus a coverage note.
+- **Where subagents aren't available** (for example in an ordinary chat), run the five lenses one after another, each as its own full read of the episode, and write each lens's findings and coverage note before starting the next.
+- **Coverage note (required from every lens):** which examples sections and rules it checked, how many passages it looked at closely, and its findings, or "no findings" with the passages it checked. A lens that returns no coverage note has not run; run it again.
+
+Each finding records: the shortest locating quote, the problem as a listener would experience it, the smallest effective change, the source that supports it, and whether it is required or optional.
+
+1. **TTS narration** (`references/tts-rules.md`). Speaker identification, quote marks, punctuation, numbers, mispronunciation risks, lines TTS may swallow, anything a single neutral voice would make ambiguous. Label findings as text-based predictions, distinct from evidence from an actual audio render. Never claim to have heard audio. A new pattern of fix is tried on one episode first, checking that the spoken words and approved beats survive, before it is recommended more widely.
+2. **Cinematic prose** (examples sections 2, 3 and 10). Read the whole episode for this alone. Find the moment each scene exists for and check that it is shown step by step, not summarized in a line ("By the time they reached the gate…"). Flag clipped narration: chains of short sentences ("Someone knocked. She opened the door."), fragments, one-line paragraphs that only set up the next speaker tag, and runs of short exchanges with flat tags; suggest full sentences that connect. Short beats that carry meaning stay (section 10). Check spatial clarity and continuity of movement.{{SERIES_SPECIFIC_CINEMATIC_RULES}}
+3. **Emotional depth and character truth.** Reactions are earned; each character acts from their own point of view and history; social behaviour is natural; nothing is overstated. Flag emotional-sounding prose standing in for depth: trite tropes and stock romantic exchanges (examples section 7). Never flatten an emotional climax: a familiar phrase that carries the release the scene has built stays. Preserve each character's enduring traits, including neurodivergence, orientation, consent and boundaries.
+4. **Story purpose.** Every beat advances the story or the listener's experience. Flag procedural, box-checking beats, scenes that rush to their objective, repetition across episode seams, explanation after a moment has landed, and an ending that doesn't land or create forward interest (no contrived cliffhangers).
+5. **Canon, continuity and platform rules.** Check against the series bible and preceding episodes: invented details, terminology, setting, named characters who have no character entry in the bible, and the series' own fixed rules{{SERIES_CANON_RULES}}. Flag **claims that outrun the story** (power, speed, healing, scale, numbers, time spans) and figures that are round, repeated or unchecked against the timeline (examples section 11). Silence in an earlier episode is not a contradiction: don't flag a plausible addition as a callback error. Check the platform's content rules.
+
+## 4. Consolidate
+
+- Read every finding against the whole story, not the sentence alone. Drop anything that only makes sense in isolation, and anything that contradicts an approved passage, one of {{AUTHOR}}'s rulings in the examples, or a settled decision from step 1.
+- Merge duplicates across reviewers; keep the strongest reason.
+- Check every suggested change: re-run the scripted checks on it, and make sure it creates no new problem (attribution, repetition, canon). If a fix creates a problem, propose a fix for that too.
+- Verify every episode reference against the episode map.
+- Confirm the list covers the review checklist in `{{PROJECT_INSTRUCTIONS}}`, including platform compliance.
+- Separate canon questions (things only {{AUTHOR}} can decide) from fixes. Never resolve a canon question silently.
+- Rank: listener confusion and canon errors first, then missed key moments and emotional truth, then pacing and purpose, then polish.
+
+## 5. Output
+
+Return, in this order:
+
+1. **Header:** episode number and title, the version checked (file and version), the version of the source of truth, publication status, word count, sources read.
+2. **Coverage:** one line per lens from its coverage note (what it checked, how many findings), so {{AUTHOR}} can see at a glance that all five ran.
+3. **Ranked findings.** For each: number, lens, required or optional, the current text (shortest locating excerpt), the suggested text, why, and the source.
+4. **Awareness only:** for a published episode, every finding goes here and nowhere else, without the required/optional label.
+5. **Canon questions for {{AUTHOR}}.**
+6. **What works:** two or three passages to keep, so revisions don't erase them.
+
+Then stop and wait. No redraft until {{AUTHOR}} authorizes it, and then only the changes {{AUTHOR}} approved.{{HANDOFF_STEP}}
