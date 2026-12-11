@@ -73,7 +73,7 @@ The skill compares each episode against a set of documents the author keeps up t
 - **The author** decides everything that matters: what is canon, what changes, what gets published.
 - **ChatGPT** plans: it keeps the series bible, writes each episode brief, and reviews Claude's drafts.
 - **Claude** drafts and revises episodes from the brief and the author's direction, and runs this check.
-- **Pocket FM's narration tool** gives an independent final review before publication.
+- **Sherpa** gives an independent final review before publication.
 - Everything lives in one private GitHub repository. Each episode is drafted on its own branch and handed off for review as a pull request; approved changes go back into that same pull request, and only the author approves a merge.
 - At the end of each check, Claude writes a short, paste-ready message for ChatGPT so the author can pass the result along without retyping it.
 
