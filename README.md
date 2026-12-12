@@ -97,6 +97,7 @@ Claude can do this with you. Each placeholder, and what the original used:
 | `{{SKILL_FOLDER}}` | Where the skill's files live. | A `skills/run-a-check/` folder in the repository. |
 | `{{SOURCE_OF_TRUTH}}` | The one place canon lives. | The main branch of a private GitHub repository. |
 | `{{EPISODE_MAP}}` | The episode map file. | `planning/episode-map.md` |
+| `{{FILE_NAME_FORMAT}}` | How episode files are named. | `Episode NN - Title.md`: a two-digit number, then the exact title from the episode map. |
 | `{{PLATFORM_RULES}}` | The platform's content rules. | A folder with Pocket FM's official contest and content guides. |
 | `{{PROJECT_INSTRUCTIONS}}` | Your standing rules, including settled decisions. | `architecture/project-instructions.md` |
 | `{{WORD_RANGE}}` | Target length. | 1,500 to 2,500 words, 2,500 as the ceiling. |
