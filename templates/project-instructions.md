@@ -10,6 +10,8 @@ Standing rules every Claude conversation follows. In claude.ai, paste them into 
 ## 2. Sources
 - [Where everything lives] is the only source of truth. Drafts in progress are not canon.
 - Numbers and titles come only from the episode map. Fact-check every callback against the original episode.
+- Whenever work reads an episode, use its latest approved but unpublished draft if one exists, and the published version only when none does, so approved changes are never bypassed.
+- By default, name every episode file [your format, for example Episode 03 - Title.md], with the number and title exactly as the episode map gives them, and revise an episode's existing draft rather than starting another one. When [Author name] names a different name, location or source for a job, follow that for the job.
 
 ## 3. Roles
 - [Author name] decides what is canon, what changes and what is published.
