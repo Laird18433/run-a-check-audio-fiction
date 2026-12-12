@@ -17,5 +17,5 @@ Who does what, and how a draft moves from idea to published episode. Two version
 3. ChatGPT reviews that exact version. Claude applies the approved revisions in the same pull request, so there is only ever one draft.
 4. Every pull request records the draft revision and the canon baseline separately.
 5. After the author approves, ChatGPT prepares a clean canon update with the accepted manuscript and only the approved Bible changes. That update is separate from the draft pull request; the draft is never merged into canon. The author decides every merge.
-6. Pocket FM's narration tool gives an independent final review before publication. Publication is tracked as its own step, and the episode map shows an episode as published only once publication is confirmed.
+6. Sherpa gives an independent final review before publication. Publication is tracked as its own step, and the episode map shows an episode as published only once publication is confirmed.
 7. At the end of each step Claude writes a paste-ready message for ChatGPT, so the author can pass it along without retyping.
