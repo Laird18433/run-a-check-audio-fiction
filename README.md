@@ -36,7 +36,7 @@ You ask Claude to "run a check" on an episode (or chapter). Claude reads it five
 
 It also runs a small script that catches mechanical narration problems automatically (speaker tags after a quote, em dashes, digits, italics, choppy short sentences and more).
 
-You get back **one ranked list of suggestions**, each showing the current words, a minimal suggested change and the reason. **It never rewrites your episode.** You decide what changes. That rule is the heart of the design: the author stays the author.
+You get back **one ranked list of supported findings**, with the current words, a minimal suggested change where one is safe, and the reason. Five lenses run by default; mentioning one concern does not narrow a full check. The full report keeps dismissed candidates and their reasons in a separate section so you can revisit them without reviewing them one by one. **It never rewrites your episode.** You decide what changes. That rule is the heart of the design: the author stays the author.
 
 ## What's in this folder
 
@@ -46,6 +46,7 @@ You get back **one ranked list of suggestions**, each showing the current words,
 | `run-a-check/SKILL.md` | The procedure Claude follows. This is "the skill". |
 | `run-a-check/references/tts-rules.md` | Narration rules for a single TTS voice, with the problems that were actually heard in renders. |
 | `run-a-check/references/examples.md` | A **template** for your own before-and-after examples. You fill in yours. |
+| `run-a-check/references/colloquialisms.md` | Verified meanings and a small maintenance guide for screening out false positives from natural speech. |
 | `run-a-check/references/examples-sample.md` | The real, approved examples file from *Generative Magic*, as a model of a finished one. Read it to see the standard; don't judge your own episodes against it. |
 | `run-a-check/scripts/check_tts.py` | The automatic checker (Python 3; reads .docx, .md or .txt). Claude can run it for you where it has a place to run code. |
 | `templates/` | Blank templates for the source documents below: episode map, series premise, character card, world rules, relationship trajectories, season outline, episode brief, project instructions, workflow, review handoff and canon change. These aren't part of the skill; they're what the skill reads. |
@@ -84,7 +85,7 @@ Nothing in the skill requires ChatGPT or GitHub. With Claude alone:
 - Keep your source documents in one place Claude can read, such as a Claude Project's files.
 - Use one conversation (or project) to plan and keep the bible, and run checks in another, so the planning conversation can still question the drafts.
 - Replace `{{HANDOFF_STEP}}` with nothing, or with a short summary for your own notes.
-- Replace "pull request" with whatever you use to keep versions apart. The minimum is: name each draft version (for example "Episode 3, draft 2") and never overwrite an approved one.
+- Keep the full report with the exact reviewed revision: a comment on its episode PR if you use GitHub, or a dated review note or thread otherwise. Keep the “Considered and dismissed” section in that full record, outside the interactive walkthrough. Name your draft versions (for example “Episode 3, draft 2”) and never overwrite an approved one.
 
 ## Placeholders to fill in
 
