@@ -76,3 +76,12 @@ Any statement of power, speed, healing, scale, number or time span is checked ag
 
 - Numbers and spans: if canon doesn't fix a figure, the first fix is to drop it ("for twenty years" becomes "for years"). Use a specific figure only when the character would know it and it fits the timeline. A figure that would set new history for the series is a canon question for the author.
 - Ability, speed and scale: a feat must match what the series has shown that character can do.
+
+## 12. Not a defect in this context
+
+The cases below are fictional controls, not rulings for your series. Replace or supplement them with dated, scoped examples approved by {{AUTHOR}}.
+
+- **Paraphrased callback:** “She asked me to let you know” need not repeat an earlier request verbatim if the retelling keeps the material facts. A callback that changes who delivered the message when that matters is still reviewable.
+- **Loose recollection:** A character answering “I thought the tide came in earlier” might not repeat a lesson precisely. That is different from narration giving an incompatible tide schedule that makes the next scene impossible.
+- **Common phrase:** “I wouldn’t count on that” is not a defect just because it is familiar. Flag repetition or unclear intent only if it creates a specific problem in context.
+- **Earlier omission versus contradiction:** A previous scene describing an opened gate need not mention its squeak. A later claim that it remained padlocked until morning conflicts if both passages describe the same gate and interval. An action sequence that goes directly from a latched trunk to someone taking an object from inside can still be unclear if opening the trunk is necessary to follow the scene.
