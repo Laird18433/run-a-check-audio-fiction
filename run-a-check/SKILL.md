@@ -13,7 +13,7 @@ If you don't keep a document this skill names, either create it (the README says
 what goes in it) or delete the line that mentions it.
 -->
 
-This skill's files: this procedure, `references/examples.md` (your approved examples), `references/tts-rules.md` (your narration rules) and `scripts/check_tts.py` (an automatic first pass). They live at `{{SKILL_FOLDER}}`. Read the latest version of each before every run.
+This skill's files: this procedure, `references/examples.md` (your approved examples), `references/tts-rules.md` (your narration rules), `references/colloquialisms.md` (verified usage) and `scripts/check_tts.py` (an automatic first pass). They live at `{{SKILL_FOLDER}}`. Read the latest version of each before every run.
 
 {{AUTHOR}} asks for a check on an episode: a draft in progress, a draft awaiting review, or a finished episode named by number and title. The result is one ranked list of findings, each with the current text, a suggested minimal change and the reason. **Never redraft.** {{AUTHOR}} decides what changes; approved revisions go into the episode's existing draft.
 
@@ -21,11 +21,12 @@ This skill's files: this procedure, `references/examples.md` (your approved exam
 
 ## 1. Pin the revision and the sources
 
+- **Scope.** An episode check means all five lenses unless {{AUTHOR}} explicitly asks for a narrower review. A symptom mentioned as the reason for asking is context, not a scope restriction. Record any explicit limit and label the report “Narrowed: …”. Do not add production, video, art, or other side work.
 - `{{SOURCE_OF_TRUTH}}` is the only source of canon. Use its latest version and record which version that is (for a git repository, the commit).
 - Identify the exact text under review: the file and its version (for a file supplied from somewhere else, where it came from and when it was read). If it can't be read or identified, stop and say so. Never fill a gap with something that sounds right.
 - **Which version of an episode to read.** For every episode this check reads (the episode under review, its neighbours, callbacks), use its latest approved draft that hasn't been published yet if one exists, and the published version in `{{SOURCE_OF_TRUTH}}` only when none does, so approved changes are never bypassed. For the episode under review, a draft currently in review comes first. Say which version you used for each. Approved revisions go into that same draft (or a new one started from the published version, named as above, if none exists); don't start a separate draft of the same episode alongside it unless {{AUTHOR}} asks. Publication status still comes from the episode map.
 - Episode numbers and titles come from the episode map (`{{EPISODE_MAP}}`). An episode already in the map must match its number and title there exactly. A new episode follows the map's format. Never take a number or title from a file name.
-- Read: the episode; the episode before it and, if it exists, the one after (for the seams between them); the episode brief, if there is one; the season or arc outline that governs it; the series bible pages that bear on it (at minimum: principal characters, supporting characters, the magic or world rules, approved names, geography); the platform's content rules (`{{PLATFORM_RULES}}`); `references/examples.md`; `references/tts-rules.md`.
+- Read: the episode; the episode before it and, if it exists, the one after (for the seams between them); the episode brief, if there is one; the season or arc outline that governs it; the series bible pages that bear on it (at minimum: principal characters, supporting characters, the magic or world rules, approved names, geography); the platform's content rules (`{{PLATFORM_RULES}}`); `references/examples.md`; `references/tts-rules.md`; `references/colloquialisms.md`.
 - **Settled creative intent (required before any review).** Write down the episode's approved purpose and its protected creative decisions, each with its source. Settled intent comes only from: the settled-decisions section of `{{PROJECT_INSTRUCTIONS}}`; {{AUTHOR}}'s rulings recorded in `references/examples.md`; the purpose stated in the episode brief and the governing outline; and decisions {{AUTHOR}} recorded for this episode. Nothing else counts as settled, and nothing is settled by inference. Judge whether the episode fulfils that purpose, not whether it follows generic conventions; a deliberate departure from a convention is not a defect. Never re-flag a settled decision. Raise one only with new, concrete evidence of a continuity, comprehension, compliance or listener problem, labelled as evidence and kept apart from preference; only {{AUTHOR}} reopens it.
 - Check publication status in the episode map. In a published episode, every finding is **for awareness only**, and that is its only category, because every fix after release costs an edit.{{LOCKED_EPISODES_RULE}}
 - Count the words with code, never by estimate. The length standard is {{WORD_RANGE}}. Flag any draft over the ceiling, unless the episode's brief sets a different limit.
@@ -38,9 +39,13 @@ This skill's files: this procedure, `references/examples.md` (your approved exam
 
 Five reviewers, five separate full reads. Never fold the lenses into one read: one lens's findings (usually the script's TTS hits) crowd out the others, and a skimmed lens looks the same as a clean one.
 
-- **Where Claude can start subagents, start five in parallel, one per lens.** Give each one: its lens description below, word for word; the exact episode file and version; the neighbouring episodes; the examples sections and bible pages its lens depends on; the script output (TTS and cinematic lenses); {{AUTHOR}}'s rulings that apply; the settled purpose and protected decisions from step 1; and the finding format. Each reads the whole episode for its lens only and returns its findings plus a coverage note.
+- **Where Claude can start subagents, start five in parallel, one per lens.** Give each one: its lens description below, word for word; the exact episode file and version; the neighbouring episodes; the examples sections and bible pages its lens depends on; the colloquialism reference and the evidence and colloquialism checks below; the script output (TTS and cinematic lenses); {{AUTHOR}}'s rulings that apply; the settled purpose and protected decisions from step 1; and the finding format. Each reads the whole episode for its lens only and returns its findings plus a coverage note.
 - **Where subagents aren't available** (for example in an ordinary chat), run the five lenses one after another, each as its own full read of the episode, and write each lens's findings and coverage note before starting the next.
 - **Coverage note (required from every lens):** which examples sections and rules it checked, how many passages it looked at closely, and its findings, or "no findings" with the passages it checked. A lens that returns no coverage note has not run; run it again.
+
+**Evidence bar (all five lenses).** Read the passage in context and test the strongest plausible natural reading before keeping a concern. Name the concrete consequence for the listener or story. If the concern does not survive, record it as screened out, not as a finding. [Examples section 12](references/examples.md#12-not-a-defect-in-this-context) gives scoped illustrations and positive controls.
+
+**Colloquialism check (all five lenses).** For a concern that depends on reading informal or figurative language literally, check the exchange and [shared reference](references/colloquialisms.md) first. If the natural meaning fits, record the phrase, sense, evidence or lookup limitation, and dismissal reason in the coverage note for consolidation. On a relevant miss, verify the sense with a reliable dictionary or documented usage. Queue verified additions with source and scope for the coordinator to deduplicate through the project’s skill-maintenance workflow, not from inside a manuscript review. If lookup is unavailable or inconclusive, drop objections that need an unsupported literal reading. Keep independently supported comprehension, continuity, or TTS problems; unfamiliarity alone is not evidence of an error.
 
 Each finding records: the shortest locating quote, the problem as a listener would experience it, the smallest effective change, the source that supports it, and whether it is required or optional.
 
@@ -53,22 +58,26 @@ Each finding records: the shortest locating quote, the problem as a listener wou
 ## 4. Consolidate
 
 - Read every finding against the whole story, not the sentence alone. Drop anything that only makes sense in isolation, and anything that contradicts an approved passage, one of {{AUTHOR}}'s rulings in the examples, or a settled decision from step 1.
+- Verify the screened candidates from each lens and apply the evidence bar to the remaining findings. List candidates dismissed before presentation only under “Considered and dismissed” in the report. Keep already-presented findings until {{AUTHOR}} rules; if a new reading changes the recommendation, explain it rather than withdrawing the finding. Preserve prior rulings.
 - Merge duplicates across reviewers; keep the strongest reason.
-- Check every suggested change: re-run the scripted checks on it, and make sure it creates no new problem (attribution, repetition, canon). If a fix creates a problem, propose a fix for that too.
+- Check every proposed fix in its whole paragraph for first-hearing clarity, tense, point of view, established behavior, and continuity. Re-run scripted checks. Add no unsupported facts; explicitly identify effects on already approved text. Where dialogue must stay unchanged, verify the spoken words independently and name any narration changes. Repair or withdraw a fix that creates a new problem before presenting it. Keep a supported finding even if no small, safe fix exists.
 - Verify every episode reference against the episode map.
 - Confirm the list covers the review checklist in `{{PROJECT_INSTRUCTIONS}}`, including platform compliance.
-- Separate canon questions (things only {{AUTHOR}} can decide) from fixes. Never resolve a canon question silently.
+- Resolve source-answerable questions in the report and give the basis. Reserve questions for material gaps or conflicts, genuine creative choices, and approvals only {{AUTHOR}} can make. Do not turn silence into a contradiction or permission.
 - Rank: listener confusion and canon errors first, then missed key moments and emotional truth, then pacing and purpose, then polish.
 
 ## 5. Output
 
-Return, in this order:
+Save the full report with the exact episode revision in the project's review record. If the project uses GitHub, post it as a comment on the PR for that episode revision, or use a dedicated review PR with a review artifact if needed. Do not edit a manuscript to create a review record. Without PRs, use the configured workflow's versioned review note or thread. Do not post episode reports in the skill-maintenance discussion. Return, in this order:
 
 1. **Header:** episode number and title, the version checked (file and version), the version of the source of truth, publication status, word count, sources read.
-2. **Coverage:** one line per lens from its coverage note (what it checked, how many findings), so {{AUTHOR}} can see at a glance that all five ran.
+2. **Coverage:** one line per lens from its coverage note (what it checked, how many findings, and the screened count), so {{AUTHOR}} can see at a glance that all five ran.
 3. **Ranked findings.** For each: number, lens, required or optional, the current text (shortest locating excerpt), the suggested text, why, and the source.
 4. **Awareness only:** for a published episode, every finding goes here and nowhere else, without the required/optional label.
 5. **Canon questions for {{AUTHOR}}.**
-6. **What works:** two or three passages to keep, so revisions don't erase them.
+6. **Considered and dismissed:** every candidate screened out before presentation, with a short locator and reason. These are not findings or decisions and are not brought up in the interactive walkthrough. Anything already presented as a finding stays until {{AUTHOR}} rules.
+7. **What works:** two or three passages to keep, so revisions don't erase them.
+
+**Interactive walkthrough.** If {{AUTHOR}} reviews interactively, present one unresolved finding at a time in rank order, with enough surrounding text and a recommendation. Apply earlier rulings and do not ask for the same approval twice. When {{AUTHOR}} offers a passage back as their chosen wording, record the approval for that exact text and scope, not any unrelated edit or merge.
 
 Then stop and wait. No redraft until {{AUTHOR}} authorizes it, and then only the changes {{AUTHOR}} approved.{{HANDOFF_STEP}}
