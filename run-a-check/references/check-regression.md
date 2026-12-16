@@ -16,3 +16,5 @@ No media or manuscript edits. A finding requires an exact source and a concrete 
 | A scripted cadence or interruption flag has no substantial issue in context | Log as considered/dismissed, not an owner gate. A real broken beat or continuity contradiction is still kept. |
 | Episode has an authorized open review draft; proposed/main and canon differ | For the target, use the authorized review draft and record its path/revision. Use preferred drafts for neighbors and callbacks too. |
 | Proposed copy is absent vs present but unreadable | Confirmed absence allows published fallback; access failure is a hold, not evidence of absence. |
+| Address breaks the story's established form for the same office or relationship | Keep an evidence-backed finding and cite comparable usages plus any sanctioned exception. Do not decide by gender or imported protocol alone. |
+| A lint hit really violates a binding narration convention, such as the explicit three-identical-tag rule | Keep as house style at the supported severity, without claiming an audible defect. The ordinary cadence-only dismissal still applies when no binding rule or material issue exists. |
