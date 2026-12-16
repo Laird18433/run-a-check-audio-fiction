@@ -14,3 +14,5 @@ No media or manuscript edits. A finding requires an exact source and a concrete 
 | Two applicable story sources disagree | Quote the conflict and exact question, or identify the missing authority; don't supply a heuristic resolution. |
 | Proposed fix changes already approved wording | Flag exact before/after and wait for authorization; don't implement silently. |
 | A scripted cadence or interruption flag has no substantial issue in context | Log as considered/dismissed, not an owner gate. A real broken beat or continuity contradiction is still kept. |
+| Episode has an authorized open review draft; proposed/main and canon differ | For the target, use the authorized review draft and record its path/revision. Use preferred drafts for neighbors and callbacks too. |
+| Proposed copy is absent vs present but unreadable | Confirmed absence allows published fallback; access failure is a hold, not evidence of absence. |
