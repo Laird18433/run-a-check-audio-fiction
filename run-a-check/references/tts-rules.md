@@ -44,4 +44,4 @@ Stiff tag verbs (declared, confirmed, announced, instructed, explained, added) a
 
 `scripts/check_tts.py EPISODE` flags: tag after quote; interruption announced after the words or in its own paragraph; acted-out cut-off followed by an interruption; choice question shaped as yes/no; line not identified before the quote; possible second speaker in a paragraph; words between tag and quote; stiff tag verbs; more than three fronted tags in a row; three "[Name] said," in a row; straight or unbalanced quotes; nested quotes; em dashes; digits; ellipses outside dialogue; parentheses; italics; very short narration paragraphs; clipped narration; word count.
 
-The script is a net, not a verdict: every hit is a prompt for review, never an automatic edit. Many short paragraphs are deliberate.
+The script is a net, not a verdict: every hit is a prompt for review, never an automatic edit. Verify each hit against the surrounding lines, especially interruptions, cut-offs and questions that offer alternatives. Many short paragraphs are deliberate.
